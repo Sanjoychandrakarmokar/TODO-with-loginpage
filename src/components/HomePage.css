@@ -1,0 +1,533 @@
+@import "tailwindcss";
+
+/* --- Theme Variables and Core Structure (Matching LoginPage/SignUpPage) --- */
+
+:root {
+  --primary: #667eea;
+  --primary-2: #764ba2;
+  --danger: #c53030;
+  --radius: 10px;
+  --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 25px rgba(0,0,0,0.1);
+  --shadow-lg: 0 18px 50px rgba(0,0,0,0.14);
+}
+
+/* Light Mode Variables - For HomePage specific elements */
+.light-mode {
+  --home-bg: #f9fafb;
+  --home-container-bg: #ffffff;
+  --home-text-primary: #111827;
+  --home-text-secondary: #6b7280;
+  --home-border: #e5e7eb;
+  --welcome-gradient: linear-gradient(to bottom right, #eff6ff, #faf5ff);
+  --stat-card-bg: #ffffff;
+  --task-hover: #f9fafb;
+  --input-bg: #ffffff;
+  --progress-bg: #e5e7eb;
+  --progress-fill: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+/* Dark Mode Variables - For HomePage specific elements */
+.dark-mode {
+  --home-bg: #000000;
+  --home-container-bg: #1a1a1a;
+  --home-text-primary: #ffffff;
+  --home-text-secondary: #9ca3af;
+  --home-border: #333333;
+  --welcome-gradient: linear-gradient(to bottom right, #1f2937, #111827);
+  --stat-card-bg: #262626;
+  --task-hover: #262626;
+  --input-bg: #262626;
+  --progress-bg: #404040;
+  --progress-fill: linear-gradient(90deg, #3b82f6, #6366f1);
+}
+
+/* --- Core Layout & Theming --- */
+
+.home-page {
+  /* This ensures the page takes the full container width/height */
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.home-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0; /* Remove internal padding as sections will have it */
+  background: var(--home-container-bg);
+  color: var(--home-text-primary);
+  /* Box shadow inherited from App.css wrapper */
+}
+
+/* --- 1. Welcome & Stats Section --- */
+
+.welcome-section {
+  padding: 24px;
+  background: var(--welcome-gradient);
+  border-radius: 16px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.welcome-content h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.welcome-content p {
+  font-size: 14px;
+  color: var(--home-text-secondary);
+  margin: 4px 0 0;
+}
+
+.user-highlight {
+  color: var(--primary);
+}
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: var(--stat-card-bg);
+  padding: 16px;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+  border: 1px solid var(--home-border);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-number {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary-2);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--home-text-secondary);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.active-stat .stat-number { color: #f6ad55; } /* Orange */
+.completed-stat .stat-number { color: #48bb78; } /* Green */
+
+/* --- 2. Controls Section (Date Navigation & Theme) --- */
+
+.controls-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 0 24px;
+}
+
+.date-navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  transition: background-color 0.2s;
+}
+
+.nav-btn:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+}
+
+.dark-mode .nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.date-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.current-date {
+  font-size: 18px;
+}
+
+.today-badge {
+  background-color: var(--primary);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.today-btn {
+  background-color: var(--primary-2);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.today-btn:hover {
+  background-color: var(--primary);
+}
+
+/* --- 3. Filter & Calendar Section --- */
+
+.filter-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px 12px;
+  border-bottom: 1px solid var(--home-border);
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 16px;
+}
+
+.filter-tab {
+  background: none;
+  border: none;
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--home-text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.filter-tab.active {
+  color: var(--primary);
+  font-weight: 700;
+  border-bottom-color: var(--primary);
+}
+
+.dark-mode .filter-tab.active {
+  color: white;
+  border-bottom-color: var(--primary);
+}
+
+.icon-btn {
+  background: var(--stat-card-bg);
+  border: 1px solid var(--home-border);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Calendar View */
+.calendar-section {
+  padding: 16px 24px;
+  background: var(--home-bg);
+  border-bottom: 1px solid var(--home-border);
+  margin-bottom: 24px;
+}
+
+.dates-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.calendar-date {
+  background: var(--stat-card-bg);
+  border: 1px solid var(--home-border);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--home-text-primary);
+}
+
+.calendar-date:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+  border-color: var(--primary);
+}
+
+.calendar-date.selected {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+}
+
+.date-day {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.date-badge {
+  font-size: 10px;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+.calendar-date.selected .date-badge {
+  opacity: 1;
+}
+
+.empty-calendar {
+  color: var(--home-text-secondary);
+  font-size: 14px;
+  padding: 10px;
+}
+
+
+/* --- 4. Add Task Form --- */
+
+.add-task-form {
+  padding: 0 24px 24px;
+}
+
+.form-input-group {
+  display: flex;
+  gap: 12px;
+}
+
+.task-input {
+  flex-grow: 1;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--home-border);
+  background: var(--input-bg);
+  color: var(--home-text-primary);
+  font-size: 16px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.task-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.add-btn {
+  padding: 12px 24px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(102, 126, 234, 0.4);
+}
+
+/* --- 5. Tasks List & Progress --- */
+
+.tasks-section {
+  padding: 0 24px 24px;
+}
+
+.tasks-section h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.progress-bar {
+  height: 8px;
+  background-color: var(--progress-bg);
+  border-radius: 4px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--progress-fill);
+  transition: width 0.4s ease-out;
+  border-radius: 4px;
+}
+
+.tasks-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--home-border);
+  transition: background-color 0.2s;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item:hover {
+  background-color: var(--task-hover);
+  padding: 12px;
+  margin: 0 -12px;
+  border-radius: var(--radius);
+}
+
+.task-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  accent-color: var(--primary); /* Styles the checked state */
+}
+
+.task-text {
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--home-text-secondary);
+  opacity: 0.7;
+}
+
+.task-delete {
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.task-delete:hover {
+  opacity: 1;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--home-text-secondary);
+}
+
+.empty-icon {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.clear-all-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 10px;
+  background-color: var(--danger);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.clear-all-btn:hover {
+  transform: translateY(-2px);
+  background-color: #a03c3c;
+}
+
+/* --- 6. Footer --- */
+
+.page-footer {
+  padding: 12px 24px;
+  text-align: right;
+  border-top: 1px solid var(--home-border);
+}
+
+.last-saved {
+  font-size: 12px;
+  color: var(--home-text-secondary);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .stats-cards {
+    grid-template-columns: 1fr;
+  }
+  .welcome-section, .controls-section, .filter-section, .add-task-form, .tasks-section, .page-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .welcome-section {
+    margin-bottom: 16px;
+  }
+  .task-item:hover {
+    padding: 12px 16px;
+    margin: 0 -16px;
+  }
+  .add-btn {
+    padding: 10px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-content h2 {
+    font-size: 20px;
+  }
+  .date-navigation {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

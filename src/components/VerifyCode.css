@@ -1,0 +1,112 @@
+[data-theme="light"] {
+  --verify-form-bg: #ffffff;
+  --verify-form-text: #2d3748;
+  --verify-form-text-secondary: #4a5568;
+  --verify-form-border: #e8f0fb;
+  --verify-input-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+  --verify-form-bg: #1a1a1a;
+  --verify-form-text: #ffffff;
+  --verify-form-text-secondary: #e0e0e0;
+  --verify-form-border: #333333;
+  --verify-input-bg: #262626;
+}
+
+.verify-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #ede7f6, #d1c4e9);
+}
+
+.verify-card {
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  text-align: center;
+}
+
+.verify-card h2 {
+  margin: 0 0 6px 0;
+  color: var(--verify-form-text);
+}
+
+.verify-card p {
+  margin: 0 0 12px 0;
+  color: var(--verify-form-text-secondary);
+}
+
+.form-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--verify-form-text);
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--verify-form-border);
+  margin-bottom: 12px;
+  background: var(--verify-input-bg);
+  color: var(--verify-form-text);
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 12px 30px rgba(102, 126, 234, 0.08);
+  background: var(--verify-input-bg);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.primary-btn {
+  background: linear-gradient(90deg, #7e57c2, #5e35b1);
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.primary-btn:hover {
+  transform: scale(1.05);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.error-message {
+  background: #fff5f5;
+  color: var(--danger);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+[data-theme="dark"] .error-message {
+  background: #7f1d1d;
+  color: #ff6b6b;
+}
+
+@media (max-width: 480px) {
+  .verify-card {
+    width: 100%;
+    padding: 18px;
+  }
+}
